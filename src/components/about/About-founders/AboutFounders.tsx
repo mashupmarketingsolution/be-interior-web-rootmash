@@ -6,7 +6,7 @@ import { Quote } from "lucide-react";
 
 const AboutFounders = () => {
   return (
-    <CmsSection section="section-f1fb928664c4"><section className="bg-ivory py-24 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <CmsSection section="section-f1fb928664c4"><section className="bg-ivory py-14 md:py-24 px-6 md:px-12 lg:px-20 overflow-hidden">
       <div className="max-w-6xl mx-auto">
 
         {/* Section Header */}

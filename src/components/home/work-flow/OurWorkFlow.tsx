@@ -35,7 +35,7 @@ const OurWorkFlow = () => {
     },
   ]);
   return (
-    <CmsSection section="section-b90b0c348627"><div className="flex flex-col w-full items-center justify-center mt-16 px-4  py-16">
+    <CmsSection section="section-b90b0c348627"><div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 py-8 md:py-16">
       <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-medium"><CmsText section="section-b90b0c348627" entryKey="heading-65e8814d6857" fallback={"From concept to creation"} original={<>
         From concept <span className="font-bold text-inherit">to creation</span>
       </>} /></h2>

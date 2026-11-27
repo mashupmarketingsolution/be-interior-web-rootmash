@@ -1,5 +1,5 @@
 "use client";
-import { useTranslation } from "@/components/Language";
+import { useTranslation, LocalizedText } from "@/components/Language";
 import { CmsText, CmsImage, CmsTextarea, CmsLink, CmsSection } from "@/components/cms/Editable";
 import Link from "next/link";
 import { createLeadApi, leadErrorMessage } from "@/axios/axios";
@@ -103,17 +103,18 @@ const HireForm = () => {
     }
   };
   return (
-    <CmsSection section="section-39bbb4c8a8d9"><section className="bg-ivory py-16 px-6 md:px-20 lg:px-32">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    <CmsSection section="section-39bbb4c8a8d9"><section className="bg-ivory py-10 md:py-16 px-4 sm:px-6 md:px-20 lg:px-32">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
         {/* Left Side: Content & Illustration */}
         <div className="space-y-8">
-          <h2 data-heading-tone="dark" className="text-4xl md:text-5xl font-serif text-[#283b33] leading-tight"><CmsText section="section-39bbb4c8a8d9" entryKey="heading-411654ff994f" fallback={"Leave us a message for your  dream interior"} original={<>
+          <h2 data-heading-tone="dark" className="text-3xl md:text-5xl font-serif text-[#283b33] leading-tight"><CmsText section="section-39bbb4c8a8d9" entryKey="heading-411654ff994f" fallback={"Leave us a message for your  dream interior"} original={<>
             Leave us a <span className="font-bold">message</span> for your{" "}
-            <br />
+            <br className="hidden md:block" />
             dream interior
           </>} /></h2>
 
-          <div className="w-full h-80 flex items-center justify-center">
+          {/* Photo only on larger screens; on phones the form comes right after the heading */}
+          <div className="hidden md:flex w-full h-80 items-center justify-center">
             <div className="w-full h-full relative bg-gray-200 rounded-lg flex items-center justify-center text-gray-500">
               <CmsImage section="section-39bbb4c8a8d9"
                 src={imgOne}
@@ -129,7 +130,7 @@ const HireForm = () => {
         </div>
 
         {/* Right Side: Form */}
-        <div className="bg-white p-8 rounded-lg shadow-sm w-full max-w-md mx-auto">
+        <div className="bg-white p-5 sm:p-8 rounded-lg shadow-sm w-full max-w-md mx-auto">
           {isSubmitted && (
             <div className="mb-8 p-4 bg-green-50 border border-green-200 text-green-700 flex items-start gap-3 rounded-xl animate-in fade-in slide-in-from-top-4 duration-300">
               <p className="text-sm font-medium"><CmsText section="section-39bbb4c8a8d9" entryKey="text-468a2e6ff475" fallback={"Thank you! Your request has been received. Our team will contact you shortly."} /></p>
@@ -189,12 +190,12 @@ const HireForm = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 mt-2 bg-white text-[#1b332a] font-extrabold text-sm sm:text-base tracking-wider rounded-xl shadow-md hover:bg-zinc-100 transition-all duration-200 cursor-pointer uppercase"
+              className="w-full py-4 mt-2 bg-[#111111] text-white active:bg-primary md:bg-white md:text-[#1b332a] md:hover:bg-zinc-100 font-extrabold text-sm sm:text-base tracking-wider rounded-xl shadow-md transition-all duration-200 cursor-pointer uppercase"
             >
               {loading ? (
                 <div className="w-6 h-6 border-2 mx-auto border-zinc-200 border-t-primary rounded-full animate-spin" />
               ) : (
-                "Get Free Quote"
+                <LocalizedText>Get Free Quote</LocalizedText>
               )}
             </button>
           </form>

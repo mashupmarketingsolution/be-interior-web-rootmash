@@ -3,7 +3,7 @@ import React from "react";
 
 const JustClickSuspense = () => {
   return (
-    <div className="mb-20 flex flex-col w-full items-center justify-center mt-16 px-4">
+    <div className="mb-10 md:mb-20 flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4">
       <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold">
         <LocalizedText>{"Your dream interior"}</LocalizedText></h2>
       <h2 data-heading-tone="dark" className="text-xl md:text-2xl lg:text-3xl font-montagu text-secondary tracking-wide font-bold">

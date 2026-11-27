@@ -26,7 +26,7 @@ const journeySteps = [
 
 const HomeSolution = () => {
   return (
-    <CmsSection section="section-8c426c953f30"><div className="flex flex-col w-full items-center justify-center mt-16 px-4 bg-ivory/50 py-20">
+    <CmsSection section="section-8c426c953f30"><div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 bg-ivory/50 py-12 md:py-20">
       {/* Header Section */}
       <div className="text-center mb-6">
         <h2 data-heading-tone="dark" className="text-3xl md:text-4xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold"><CmsText section="section-8c426c953f30" entryKey="heading-b336d24858f2" fallback={"The complete interior journey"} original={<>

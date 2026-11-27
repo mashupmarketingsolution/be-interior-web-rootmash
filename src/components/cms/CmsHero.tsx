@@ -3,9 +3,10 @@ import { useTranslation } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/autoplay";
+import "swiper/css/pagination";
 import { FaWhatsapp } from "react-icons/fa";
 import { useCms, useCmsSection } from "./ContentProvider";
 import heroes from "@/content/hero-defaults.json";
@@ -24,9 +25,10 @@ export function CmsHero({ section, screenReaderHeading }: { section: string; scr
   const phone = whatsappNumber(contact?.WhatsAppNumber || "01618995918");
   const message = t(contact?.whatsappMessage || "Hi BE INTERIOR, I want to consult about my space interior design.");
   const whatsapp = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  return <div className="relative mx-auto h-screen w-full overflow-hidden" data-cms-section={section}>
+  // Phones: 100svh = the visible area (not hidden behind the browser bars); slide dots shown on phones only (see globals.css .hero-swiper).
+  return <div className="relative mx-auto h-[100svh] md:h-screen w-full overflow-hidden" data-cms-section={section}>
     {screenReaderHeading && <h1 className="sr-only">{t(screenReaderHeading)}</h1>}
-    <Swiper key={slides.map(s => s._key).join("|")} slidesPerView={1} loop={slides.length > 1} modules={[Autoplay]} autoplay={slides.length > 1 ? { delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false} className="h-full bg-zinc-100">
+    <Swiper key={slides.map(s => s._key).join("|")} slidesPerView={1} loop={slides.length > 1} modules={[Autoplay, Pagination]} pagination={slides.length > 1 ? { clickable: true } : false} autoplay={slides.length > 1 ? { delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false} className="hero-swiper h-full bg-zinc-100">
       {slides.map((slide, index) => {
         const src = safeContentImage(slide.url) ? slide.url : slide.fallbackUrl || fallback[index]?.fallbackUrl;
         const href = slide.action === "whatsapp" ? whatsapp : safeContentLink(slide.href) ? slide.href : "/contact";

@@ -1,5 +1,5 @@
 import axios from "axios";
-import { languageCookie, parseLanguage } from "@/lib/language";
+import { getClientLanguage, languageCookie, parseLanguage } from "@/lib/language";
 import { localizeContent } from "@/lib/localized-content";
 import {
   allBlogQuery,
@@ -26,7 +26,8 @@ const api = axios.create({ timeout: 20000 });
 api.interceptors.response.use(response => {
   if (typeof document !== "undefined" && response.config.url?.startsWith(sanityUrl)) {
     const cookie = document.cookie.split("; ").find(item => item.startsWith(languageCookie + "="));
-    response.data = localizeContent(response.data, parseLanguage(cookie?.split("=")[1]));
+    // Prefer the language the server rendered the page in (respects the admin's Bangla on/off switch).
+    response.data = localizeContent(response.data, getClientLanguage() ?? parseLanguage(cookie?.split("=")[1]));
   }
   return response;
 });

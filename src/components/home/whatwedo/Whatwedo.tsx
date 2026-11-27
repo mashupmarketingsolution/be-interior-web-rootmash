@@ -29,7 +29,7 @@ const Whatwedo = () => {
   ]);
 
   return (
-    <CmsSection section="section-895eb710140e"><section className="w-full py-20 px-6 md:px-12 lg:px-20 font-sans bg-[#FAF5E9]">
+    <CmsSection section="section-895eb710140e"><section className="w-full py-12 md:py-20 px-6 md:px-12 lg:px-20 font-sans bg-[#FAF5E9]">
       {/* Header Section */}
       <div className="flex flex-col items-center justify-center mb-16 text-center">
         <h2 data-heading-tone="dark" className="text-3xl md:text-4xl lg:text-5xl font-montagu font-medium text-[#111111]"><CmsText section="section-895eb710140e" entryKey="heading-38ccca978085" fallback={"Comprehensive solutions"} original={<>

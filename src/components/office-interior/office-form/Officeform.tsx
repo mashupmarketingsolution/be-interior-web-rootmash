@@ -1,5 +1,5 @@
 "use client";
-import { useTranslation } from "@/components/Language";
+import { useTranslation, LocalizedText } from "@/components/Language";
 import { CmsImage, CmsText, CmsTextarea, CmsSection } from "@/components/cms/Editable";
 import React, { useState, useRef, ChangeEvent, FormEvent } from "react";
 import Image from "next/image";
@@ -189,7 +189,7 @@ const OfficeForm = () => {
 
                 <div className="w-6 h-6 border-2 border-zinc-200 border-t-primary rounded-full animate-spin" />
               ) : (
-                "Get Free Quote"
+                <LocalizedText>Get Free Quote</LocalizedText>
               )}
             </button>
           </form>

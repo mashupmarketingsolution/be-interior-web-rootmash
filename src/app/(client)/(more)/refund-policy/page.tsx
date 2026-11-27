@@ -1,4 +1,5 @@
 "use client";
+import { LocalizedText } from "@/components/Language";
 import { CmsText, CmsSection } from "@/components/cms/Editable";
 import React from "react";
 
@@ -74,7 +75,7 @@ export default function CancellationsAndRefunds() {
               {paymentMethods.map((method, idx) => (
                 <li key={idx} className="flex items-center">
                   <span className="w-1.5 h-1.5 bg-[#c35e00] rounded-full mr-3 shrink-0"></span>
-                  <span className="font-medium text-zinc-800">{method}</span>
+                  <span className="font-medium text-zinc-800"><LocalizedText>{method}</LocalizedText></span>
                 </li>
               ))}
             </ul>

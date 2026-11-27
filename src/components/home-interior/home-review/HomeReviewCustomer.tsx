@@ -47,7 +47,7 @@ const HomeCustomerReview = () => {
     console.log("homeinteriorClientReview", result);
   }
   return (
-    <CmsSection section="section-b308599ab361"><div className="flex flex-col w-full items-center justify-center mt-16 px-4 p-10 bg- h-180 mb-30">
+    <CmsSection section="section-b308599ab361"><div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 py-6 md:p-10 bg- h-180 mb-10 md:mb-30">
       <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold "><CmsText section="section-b308599ab361" entryKey="heading-2475089572c2" fallback={"Check some review"} original={<>
         Check some review
       </>} /></h2>

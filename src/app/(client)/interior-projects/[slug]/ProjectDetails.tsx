@@ -188,7 +188,7 @@ export default function ProjectDetailsPage({ initialProject }: { initialProject:
   return (
     <main className="min-h-screen bg-ivory font-sans mt-5">
       {/* --- Hero Section --- */}
-      <section className="py-28 px-6">
+      <section className="py-14 md:py-28 px-6">
         <div className="max-w-7xl mx-auto text-center space-y-8">
           <h1 data-heading-tone="dark" className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold capitalize text-secondary">
             {project?.name}

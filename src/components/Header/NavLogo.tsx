@@ -2,15 +2,24 @@
 
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchSiteLogo } from "@/lib/site-logo";
+import { fetchSiteLogo, parseSiteLogo } from "@/lib/site-logo";
+import { useCms } from "@/components/cms/ContentProvider";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/logo/BEI-Logo.png";
 
 const NavLogo = ({ className = "", onClick }: { className?: string; onClick?: () => void }) => {
+  // The admin logo comes with the server-rendered page, so the bundled default logo
+  // is not shown first and then swapped (no flash on reload).
+  const serverLogo = parseSiteLogo(
+    useCms().globals?.logo,
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "",
+    process.env.NEXT_PUBLIC_SANITY_DATASET ?? "",
+  );
   const { data } = useQuery({
     queryKey: ["site-logo"],
     queryFn: ({ signal }) => fetchSiteLogo(signal),
+    initialData: serverLogo ?? undefined,
     staleTime: 60000,
     refetchInterval: 60000,
     retry: 1,

@@ -1,7 +1,7 @@
 "use client";
+import { LocalizedText } from "@/components/Language";
 import { CmsText, CmsImage, CmsSection } from "@/components/cms/Editable";
 import React from "react";
-import Image from "next/image";
 import { interiorTeamApi } from "@/axios/axios";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
@@ -46,7 +46,7 @@ const OurTeam = () => {
   const teamMembers = data?.result || [];
 
   return (
-    <CmsSection section="section-16c0083fc386"><section className="w-full py-24 bg-[#FAF5E9]">
+    <CmsSection section="section-16c0083fc386"><section className="w-full py-14 md:py-24 bg-[#FAF5E9]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8">
 
         {/* Header */}
@@ -85,7 +85,7 @@ const OurTeam = () => {
                   <CmsText section="section-16c0083fc386" fallback={member.name} />
                 </h3>
                 <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 mt-1">
-                  {member.designation}
+                  <LocalizedText>{member.designation}</LocalizedText>
                 </p>
               </div>
             </div>

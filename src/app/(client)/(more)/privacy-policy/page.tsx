@@ -1,4 +1,5 @@
 "use client";
+import { LocalizedText } from "@/components/Language";
 import { CmsUpdatedDate } from "@/components/cms/PageSections";
 import { CmsText, CmsSection } from "@/components/cms/Editable";
 import React from "react";
@@ -103,7 +104,7 @@ export default function PrivacyPolicy() {
               {userRights.map((right, idx) => (
                 <li key={idx} className="flex items-start">
                   <span className="w-1.5 h-1.5 bg-[#c35e00] rounded-full mr-3 mt-2 shrink-0"></span>
-                  <span>{right}</span>
+                  <span><LocalizedText>{right}</LocalizedText></span>
                 </li>
               ))}
             </ul>

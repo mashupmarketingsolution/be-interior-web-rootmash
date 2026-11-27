@@ -4,7 +4,7 @@ import React from "react";
 
 const HomeCustomersSuspense = () => {
   return (
-    <div className="flex flex-col w-full items-center justify-center mt-16 px-4 p-10 bg-ivory animate-pulse">
+    <div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 py-6 md:p-10 bg-ivory animate-pulse">
       {/* হেডিং প্লেসহোল্ডার */}
       <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-[#111111] tracking-wide font-bold ">
         <LocalizedText>{"Check some review"}</LocalizedText></h2>

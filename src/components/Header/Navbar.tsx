@@ -119,11 +119,12 @@ const Navbar = () => {
         aria-label={t("Site header")}
         className={`fixed top-0 left-0 w-full flex justify-between items-center h-20 md:h-24 z-40 border-b transition-[height,background-color,box-shadow,border-color] duration-300 motion-reduce:transition-none ${
           pathname === "/" && !scrolled
-            ? "bg-[#111111] border-white/10 lg:bg-transparent lg:border-transparent"
+            ? "bg-transparent border-transparent"
             : "bg-[#111111] border-white/10 shadow-lg lg:h-20"
         }`}
       >
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-40 bg-gradient-to-b from-black/85 via-black/55 to-transparent transition-opacity duration-300 motion-reduce:transition-none lg:block ${pathname === "/" && !scrolled ? "opacity-100" : "opacity-0"}`} />
+        {/* Home page, top of the page: transparent header over the hero (phones too), with a soft dark fade so the logo and menu stay readable; solid once scrolled. */}
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 lg:h-40 bg-gradient-to-b from-black/85 via-black/55 to-transparent transition-opacity duration-300 motion-reduce:transition-none ${pathname === "/" && !scrolled ? "opacity-100" : "opacity-0"}`} />
         <div className="px-4 md:px-6 xl:px-10 flex-shrink-0">
           <NavLogo />
         </div>

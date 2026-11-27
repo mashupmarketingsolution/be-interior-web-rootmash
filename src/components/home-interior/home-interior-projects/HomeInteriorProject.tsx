@@ -51,16 +51,17 @@ const HomeInteriorProjects = () => {
     console.log("homeinteriropage-home-interior-projects", result);
   }
   return (
-    <CmsSection section="section-7d2161405ba7"><div className="flex flex-col w-full items-center justify-center mt-16 px-4 p-10 ">
-      <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold"><CmsText section="section-7d2161405ba7" entryKey="heading-fb21e746383d" fallback={"BE Interior home interior projects"} original={<>
+    <CmsSection section="section-7d2161405ba7"><div className="flex flex-col w-full items-center justify-center mt-8 md:mt-16 px-4 py-6 md:p-10 ">
+      <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold text-center"><CmsText section="section-7d2161405ba7" entryKey="heading-fb21e746383d" fallback={"BE Interior home interior projects"} original={<>
         BE Interior{" "}
         <span className="font-medium text-inherit">
           home interior <span className="text-secondary">projects</span>
         </span>
       </>} /></h2>
 
-      <div className="flex flex-col  md:flex-row items-center justify-center gap-8 mt-8 w-full max-w-7xl">
-        <div className="w-full max-w-8xl mt-10 h-100 rounded-lg">
+      <div className="flex flex-col  md:flex-row items-center justify-center gap-8 mt-4 md:mt-8 w-full max-w-7xl">
+        {/* Phones: auto height so the 450px slider does not spill over the next section */}
+        <div className="w-full max-w-8xl mt-2 md:mt-10 md:h-100 rounded-lg">
           {isLoading ? (
             <div className="w-full max-w-7xl">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.75 md:gap-[20px] lg:gap-7.5  h-100 w-full">

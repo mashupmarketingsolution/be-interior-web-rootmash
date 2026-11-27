@@ -1,9 +1,11 @@
 "use client";
 import { CmsText, useCmsList, CmsSection } from "@/components/cms/Editable";
+import { LocalizedText, useLanguage } from "@/components/Language";
 import React from "react";
 import { FiDollarSign, FiClock, FiShield, FiLayers, FiCheckCircle, FiHeart } from "react-icons/fi";
 
 const OfficeWork = () => {
+  const language = useLanguage();
 
   const promiseData = useCmsList("section-03eac0d150b1", "promiseData", [
     {
@@ -91,12 +93,14 @@ const OfficeWork = () => {
                     <div className={`p-6 sm:p-8 bg-white rounded-3xl border border-zinc-100 shadow-[0_10px_30px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(54,88,86,0.06)] hover:-translate-y-1 transition-all duration-300 text-left
                       ${isEven ? "sm:text-left" : "sm:text-right"}
                     `}>
-                      <span className="text-xs font-bold text-zinc-400 tracking-widest uppercase block mb-1"><CmsText section="section-03eac0d150b1" entryKey="text-3128fd172c9c" fallback={"Promise 0"} />{item.id}
+                      <span className="text-xs font-bold text-zinc-400 tracking-widest uppercase block mb-1"><CmsText section="section-03eac0d150b1" entryKey="text-3128fd172c9c" fallback={"Promise 0"} />
+                        {/* Number from position: items edited in the admin carry an internal id like "card-0" */}
+                        {(index + 1).toLocaleString(language === "bn" ? "bn-BD" : "en-US")}
                       </span>
                       <h3 data-heading-tone="dark" className="text-lg sm:text-xl font-extrabold text-zinc-800 font-poppins">
                         <CmsText section="section-03eac0d150b1" fallback={item.title} />{" "}
                         <span className={item.isOrange ? "text-amber-600" : "text-inherit"}>
-                          {item.highlight}
+                          {typeof item.highlight === "string" ? <LocalizedText>{item.highlight}</LocalizedText> : item.highlight}
                         </span>
                       </h3>
                       <p className={`text-zinc-500 text-xs sm:text-sm mt-3 leading-relaxed font-medium max-w-md

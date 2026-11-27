@@ -1,5 +1,5 @@
 "use client";
-import { useTranslation } from "@/components/Language";
+import { useTranslation, LocalizedText } from "@/components/Language";
 import { CmsImage, CmsText, CmsTextarea, CmsSection } from "@/components/cms/Editable";
 import Image from "next/image";
 import React, { ChangeEvent, FormEvent, useState, useRef } from "react";
@@ -103,7 +103,7 @@ const ContactForm = () => {
   };
 
   return (
-    <CmsSection section="section-63787ee750fd"><section className="bg-ivory py-20 px-4 md:px-8">
+    <CmsSection section="section-63787ee750fd"><section className="bg-ivory py-12 md:py-20 px-4 md:px-8">
       <div className="max-w-6xl mx-auto bg-white rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col lg:flex-row">
         {/* Left Side: Image & Branding */}
         <div className="relative w-full lg:w-5/12 h-64 lg:h-auto hidden md:block">
@@ -222,7 +222,7 @@ const ContactForm = () => {
               {loading ? (
                 <div className="w-6 h-6 border-2 border-zinc-200 border-t-primary rounded-full animate-spin" />
               ) : (
-                "Get Free Quote"
+                <LocalizedText>Get Free Quote</LocalizedText>
               )}
             </button>
           </form>

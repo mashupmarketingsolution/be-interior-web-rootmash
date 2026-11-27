@@ -4,7 +4,6 @@ import { useLanguage, useTranslation } from "@/components/Language";
 import { CmsText, CmsInput, CmsImage, CmsSection } from "@/components/cms/Editable";
 import { useCms } from "@/components/cms/ContentProvider";
 import { leadErrorMessage } from "@/axios/axios";
-import Image from "next/image";
 import React, { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   FiChevronDown,
@@ -19,8 +18,6 @@ import officeLuxury from "@/logo/HomePage/Gemini_Generated_Image_office5.png";
 import slideOne from "@/logo/HomePage/Gemini_Generated_Image_home1.png";
 import { FaCrown, FaRegStar } from "react-icons/fa";
 import { LuGem } from "react-icons/lu";
-import { DivergencesProvider } from "sanity";
-import { preconnect } from "react-dom";
 
 import {
   createLeadApi,
@@ -263,6 +260,8 @@ useEffect(() => {
 
   // Step 3
   const [selectedPackage, setSelectedPackage] = useState("");
+  // Touch start X for swiping between packages on phones.
+  const packageSwipeStartX = useRef<number | null>(null);
   // Step 4
   const [formData, setFormData] = useState<Formtype>({
     name: "",
@@ -318,6 +317,11 @@ const officeEstimatedCost =
 
       if (Object.keys(selectedRooms).length === 0) {
         return triggerError("Please select at least one room to design.");
+      }
+
+      // Open the package step on the most popular package, so "Next" works right away.
+      if (!selectedPackage) {
+        setSelectedPackage("premium");
       }
     }
 
@@ -607,7 +611,7 @@ const projectInfo =
         }}
         className="group bg-white border-2 border-[#C87A31]/40 md:border-transparent md:hover:border-[#C87A31] rounded-2xl p-5 md:p-7 text-left shadow-md md:shadow-sm md:hover:shadow-lg transition-all active:scale-[0.98]"
       >
-        <div className="text-4xl mb-4">🏠</div>
+        <div className="hidden md:block text-4xl mb-4" aria-hidden="true">🏠</div>
 
         <h3 data-heading-tone="dark" className="text-xl font-bold text-[#111111] mb-2"><CmsText section="section-0808fc405263" entryKey="heading-7bcae135ec81" fallback={"Home interior"} original={<>
           Home interior
@@ -629,7 +633,7 @@ const projectInfo =
 
         className="group bg-white border-2 border-[#C87A31]/40 md:border-transparent md:hover:border-[#C87A31] rounded-2xl p-5 md:p-7 text-left shadow-md md:shadow-sm md:hover:shadow-lg transition-all active:scale-[0.98]"
       >
-        <div className="text-4xl mb-4">🏢</div>
+        <div className="hidden md:block text-4xl mb-4" aria-hidden="true">🏢</div>
 
         <h3 data-heading-tone="dark" className="text-xl font-bold text-[#111111] mb-2"><CmsText section="section-0808fc405263" entryKey="heading-0dcbe35ae1f9" fallback={"Office interior"} original={<>
           Office interior
@@ -1072,7 +1076,7 @@ const renderOfficeStep1 = () => (
         img: officeEssential,
         icon: <FaRegStar className="text-white text-2xl opacity-90" />,
         headerBg: "from-[#ff6b8b] to-[#ff8e53]",
-
+        tagline: "Smart, functional design on a practical budget",
         features: [
           "Functional 2D Layout",
           "3D Interior Design",
@@ -1086,6 +1090,7 @@ const renderOfficeStep1 = () => (
         img: officePremium,
         icon: <LuGem className="text-white text-2xl opacity-90" />,
         headerBg: "from-[#20b2aa] to-[#48d1cc]",
+        tagline: "The best balance of style, quality and value",
         features: [
       "Functional 2D Layout",
       "High-end 3D Design",
@@ -1100,6 +1105,7 @@ const renderOfficeStep1 = () => (
         img: officeLuxury,
         icon: <FaCrown className="text-white text-2xl opacity-90" />,
         headerBg: "from-[#ff9f43] to-[#ffbe76]",
+        tagline: "Branded materials with a designer finish",
         features: [
           "Functional 2D Layout",
           "Luxury 3D Design",
@@ -1113,7 +1119,7 @@ const renderOfficeStep1 = () => (
         img: slideOne,
         icon: <FiPlusCircle className="text-white text-2xl opacity-90" />,
         headerBg: "from-[#2d3436] to-[#000000]",
-        desc: "Design a package that fits you best",
+        tagline: "Design a package that fits you best",
         features: [
           "Fully Personalized Layout",
           "Custom 3D Interior Design",
@@ -1123,82 +1129,130 @@ const renderOfficeStep1 = () => (
       },
     ];
 
+    // Pill tabs: picking a package selects it and shows only that package's details.
+    const activePkg =
+      packages.find((p) => p.id === selectedPackage) ||
+      packages.find((p) => p.isFeatured) ||
+      packages[0];
+    const activeIndex = packages.indexOf(activePkg);
+
+    // Swipe left/right on the card to move to the next/previous package.
+    const handleSwipeEnd = (endX: number) => {
+      const startX = packageSwipeStartX.current;
+      packageSwipeStartX.current = null;
+      if (startX === null) return;
+      const dx = endX - startX;
+      if (Math.abs(dx) < 50) return;
+      const next = dx < 0 ? activeIndex + 1 : activeIndex - 1;
+      if (next >= 0 && next < packages.length) {
+        setSelectedPackage(packages[next].id);
+      }
+    };
+
     return (
-      <div className="w-full py-8 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center font-poppins">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-stretch justify-center w-full max-w-7xl px-2 lg:px-0">
-          {packages.map((pkg, index) => {
-            const isSelected = selectedPackage === pkg.id;
+      <div className="w-full py-2 sm:py-8 px-0 sm:px-6 lg:px-8 flex flex-col items-center font-poppins">
+        <p className="hidden sm:block text-sm font-semibold text-zinc-700 mb-4 text-center">
+          <CmsText section="section-0808fc405263" fallback="Choose your package" />
+        </p>
+
+        <div
+          role="tablist"
+          aria-label="Packages"
+          className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 bg-white rounded-[22px] sm:rounded-full border border-zinc-200 shadow-sm"
+        >
+          {packages.map((pkg) => {
+            const isActive = activePkg.id === pkg.id;
             return (
               <button
+                key={pkg.id}
                 type="button"
-                aria-label={`${pkg.name} package`}
-                aria-pressed={isSelected}
-                key={index}
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setSelectedPackage(pkg.id)}
-                className={`text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C87A31] cursor-pointer w-full bg-white rounded-[32px] shadow-[0_15px_40px_rgba(0,0,0,0.04)] border-2 overflow-hidden transition-all duration-500 flex flex-col group relative
-             ${pkg.isFeatured ? "lg:shadow-[0_25px_60px_rgba(54,88,86,0.15)] z-10" : "hover:-translate-y-2 z-0"}
-              ${isSelected ? "border-[#C87A31] ring-4 ring-[#C87A31]/20 shadow-2xl" : "border-zinc-100 hover:border-zinc-300"}
-            `}
+                className={`min-w-0 whitespace-nowrap px-2 sm:px-4 py-3 sm:py-2.5 rounded-full text-sm font-bold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C87A31] ${
+                  isActive
+                    ? `bg-gradient-to-br ${pkg.headerBg} text-white shadow-md`
+                    : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100"
+                }`}
               >
-                <div
-                  className={`relative bg-gradient-to-br ${pkg.headerBg} pt-8 pb-14 px-6 text-white flex justify-between items-center overflow-hidden`}
-                >
-                  <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-
-                  <div className="z-10">
-                    <h3 data-heading-tone="light" className="text-xl sm:text-2xl font-black tracking-wide font-montagu mb-1">
-                      <CmsText section="section-0808fc405263" fallback={pkg.name} />
-                    </h3>
-                  </div>
-
-                  <div className="z-10 w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner shrink-0">
-                    {pkg.icon}
-                  </div>
-                </div>
-
-                <div className="px-6 -mt-8 relative z-20">
-                  <div className="w-full aspect-[16/8] relative rounded-2xl overflow-hidden bg-zinc-100 shadow-md border-2 border-white">
-                    <CmsImage section="section-0808fc405263"
-                      src={pkg.img || "/img.jpg"}
-                      alt={`${pkg.name} package`}
-                      fill
-                      sizes="(max-w-768px) 100vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                      priority={pkg.isFeatured}
-                    />
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  {pkg.desc && (
-                    <p className="text-xs font-semibold text-zinc-500 mb-4 text-center">
-                      <CmsText section="section-0808fc405263" fallback={pkg.desc} />
-                    </p>
-                  )}
-                  <ul className="space-y-3.5 mb-6">
-                    {pkg.features.map((feature, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 text-zinc-600 text-sm font-medium"
-                      >
-                        <span className="flex-shrink-0 mt-0.5 w-4 h-4 rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-[10px] text-amber-600 font-bold">
-                          ✓
-                        </span>
-                        <span className="leading-tight"><CmsText section="section-0808fc405263" fallback={feature} /></span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div
-                    className={`mt-auto w-full text-center py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${isSelected ? "bg-[#C87A31] text-white shadow-md" : "bg-zinc-100 text-zinc-500 group-hover:bg-zinc-200"}`}
-                  >
-                    <CmsText section="section-0808fc405263" fallback={isSelected ? "Selected" : "Select Package"} />
-                  </div>
-                </div>
+                <CmsText section="section-0808fc405263" fallback={pkg.name} />
+                {pkg.isFeatured && !isActive && (
+                  <span className="ml-1 text-[10px] text-[#C87A31]">★</span>
+                )}
               </button>
             );
           })}
         </div>
+
+        <div
+          key={activePkg.id}
+          role="tabpanel"
+          onTouchStart={(e) => {
+            packageSwipeStartX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => handleSwipeEnd(e.changedTouches[0].clientX)}
+          className="mt-4 sm:mt-6 w-full max-w-2xl bg-white rounded-[24px] sm:rounded-[28px] border-2 border-[#C87A31] ring-4 ring-[#C87A31]/15 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.06)] touch-pan-y"
+        >
+          <div
+            className={`relative bg-gradient-to-br ${activePkg.headerBg} px-5 sm:px-6 py-4 sm:py-6 text-white flex justify-between items-center gap-3 overflow-hidden`}
+          >
+            <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
+            <div className="z-10 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 data-heading-tone="light" className="text-2xl sm:text-3xl font-black tracking-wide font-montagu">
+                  <CmsText section="section-0808fc405263" fallback={activePkg.name} />
+                </h3>
+                {activePkg.isFeatured && (
+                  <span className="text-[10px] font-semibold uppercase tracking-widest bg-white/25 rounded-full px-2 py-0.5">
+                    <CmsText section="section-0808fc405263" fallback="Most popular" />
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-[13px] sm:text-sm text-white/90 leading-snug">
+                <CmsText section="section-0808fc405263" fallback={activePkg.tagline} />
+              </p>
+            </div>
+            <div className="z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner shrink-0">
+              {activePkg.icon}
+            </div>
+          </div>
+
+          <div className="px-5 py-4 sm:p-8">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+              {activePkg.features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-3 text-zinc-700 text-sm font-medium"
+                >
+                  <span className="flex-shrink-0 mt-0.5 w-4 h-4 rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-[10px] text-amber-600 font-bold">
+                    ✓
+                  </span>
+                  <span className="leading-tight"><CmsText section="section-0808fc405263" fallback={feature} /></span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C87A31]">
+                <FiCheck /> <CmsText section="section-0808fc405263" fallback={activePkg.name} />{" "}
+                <CmsText section="section-0808fc405263" fallback="selected" />
+              </span>
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {packages.map((p) => (
+                  <span
+                    key={p.id}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      p.id === activePkg.id ? "w-5 bg-[#C87A31]" : "w-1.5 bg-zinc-300"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="sm:hidden mt-2 text-[11px] text-zinc-400">
+          <CmsText section="section-0808fc405263" fallback="Swipe the card to compare packages" />
+        </p>
       </div>
     );
   };
@@ -1326,9 +1380,10 @@ const officePackages = [...(officePackageData?.result || [])].sort(
   const renderStep4 = () => {
     return (
       <div
-        className={`flex flex-col md:flex-row gap-8 items-center justify-center max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-sm`}
+        className={`flex flex-col md:flex-row gap-8 items-center justify-center max-w-4xl mx-auto md:bg-white md:p-8 md:rounded-3xl md:shadow-sm`}
       >
-        <div className="w-full relative md:w-1/2 flex items-center justify-center bg-[#FAF5E9] rounded-2xl p-8 min-h-[300px]">
+        {/* Photo only on larger screens; on phones the form comes first */}
+        <div className="hidden md:flex w-full relative md:w-1/2 items-center justify-center bg-[#FAF5E9] rounded-2xl p-8 min-h-[300px]">
           <CmsImage section="section-0808fc405263"
             src={officePremium}
             alt="img"
@@ -1342,7 +1397,7 @@ const officePackages = [...(officePackageData?.result || [])].sort(
           onSubmit={handleSubmit}
         >
           {submitError && <p role="alert" className="p-4 rounded-xl bg-red-50 text-red-800">{t(submitError)}</p>}
-          <p className="text-center text-gray-500 font-medium mb-2"><CmsText section="section-0808fc405263" entryKey="text-7d1e1b37605b" fallback={"Your free quote is just a few clicks away!"} /></p>
+          <p className="text-center text-gray-500 font-medium mb-0 md:mb-2"><CmsText section="section-0808fc405263" entryKey="text-7d1e1b37605b" fallback={"Your free quote is just a few clicks away!"} /></p>
           <div className="rounded-2xl bg-[#FAF5E9] border border-[#C87A31]/20 p-4 mb-2">
             <p className="text-xs uppercase tracking-widest text-[#C87A31] font-semibold mb-2"><CmsText section="section-0808fc405263" entryKey="text-ce74dcf4f192" fallback={"Your Selection"} /></p>
 
@@ -1418,13 +1473,13 @@ const officePackages = [...(officePackageData?.result || [])].sort(
             <button
               type="button"
               onClick={handlePrev}
-              className="w-full bg-white border-2 border-[#111111]/10 hover:border-[#C87A31] text-[#111111] font-bold py-4 rounded-xl transition-all duration-300"
+              className="order-2 sm:order-1 w-full bg-white border-2 border-[#111111]/10 hover:border-[#C87A31] text-[#111111] font-bold py-4 rounded-xl transition-all duration-300"
             ><CmsText section="section-0808fc405263" entryKey="text-d457c1a93212" fallback={"← Back"} /></button>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-[#111111] hover:bg-[#C87A31] text-white font-bold py-4 rounded-xl transition-colors duration-300 shadow-md"
+              className="order-1 sm:order-2 w-full bg-[#111111] hover:bg-[#C87A31] text-white font-bold py-4 rounded-xl transition-colors duration-300 shadow-md"
             >
               <CmsText section="section-0808fc405263" fallback={submitting ? "Sending…" : "Get My Estimate →"} />
             </button>
@@ -1871,11 +1926,12 @@ if (!projectType) {
   );
 }
   return (
-    <CmsSection section="section-0808fc405263"><div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-ivory font-poppins">
-      <div className="relative w-full h-auto min-h-150 max-w-6xl bg-white rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-[#111111]/10 flex flex-col">
+    <CmsSection section="section-0808fc405263"><div className="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 bg-ivory font-poppins">
+      {/* overflow-clip (not hidden) keeps the rounded corners without breaking the sticky footer below */}
+      <div className="relative w-full h-auto min-h-150 max-w-6xl bg-white rounded-3xl overflow-clip shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-[#111111]/10 flex flex-col">
         {/* Error Modal */}
         {errorModal && (
-          <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md ">
+          <div className="fixed md:absolute top-20 md:top-6 left-1/2 -translate-x-1/2 z-[110] md:z-50 w-[90%] max-w-md ">
             <div className="flex items-center gap-3 px-6 py-4 bg-red-50 border-l-4 border-red-500 rounded-lg shadow-lg">
               <span className="text-red-500 text-xl"></span>
               <p className="text-red-700 font-medium text-sm">{t(errorMsg)}</p>
@@ -1888,7 +1944,7 @@ if (!projectType) {
           <button type="button" disabled={submitting} onClick={() => { resetCalculator(); setProjectType(""); }} className="text-sm font-semibold text-[#a34e00] underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50"><CmsText section="section-0808fc405263" entryKey="text-628dc6d51064" fallback={"Start over / change project type"} /></button>
         </div>
         {/* Dynamic Header Section */}
-        <div className="text-center py-10 relative overflow-hidden flex flex-col justify-center min-h-[180px] bg-[#111111]">
+        <div className="text-center py-6 md:py-10 relative overflow-hidden flex flex-col justify-center min-h-[120px] md:min-h-[180px] bg-[#111111]">
           {currentStep === 1 && (
             <>
               <CmsImage section="section-0808fc405263"
@@ -1905,20 +1961,20 @@ if (!projectType) {
             <p className="text-[#C87A31] font-semibold text-sm md:text-base mb-3 tracking-widest uppercase"><CmsText section="section-0808fc405263" entryKey="text-9e335bc7c74f" fallback={"Step: "} />{currentStep}<CmsText section="section-0808fc405263" entryKey="text-4371c8063a57" fallback={"/4"} /></p>
 
           {currentStep === 1 && (
-              <h2 data-heading-tone="light" className="text-[#FFFFF0] text-2xl md:text-4xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="text-f8a3d61b2313" fallback={"Tell us about your"} />{" "}
+              <h2 data-heading-tone="light" className="text-[#FFFFF0] max-sm:!text-2xl text-2xl md:text-4xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="text-f8a3d61b2313" fallback={"Tell us about your"} />{" "}
                 <span className="text-[#C87A31]">
                   <CmsText section="section-0808fc405263" fallback={projectType === "office" ? "Office" : "Home"} />
                 </span>
               </h2>
             )}
             {currentStep === 2 && (
-              <h2 data-heading-tone="light" className="text-[#FFFFF0] text-2xl md:text-4xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="heading-22589e5b52e7" fallback={"Pick the package that suits you best"} original={<>
+              <h2 data-heading-tone="light" className="text-[#FFFFF0] max-sm:!text-2xl text-xl sm:text-2xl md:text-4xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="heading-22589e5b52e7" fallback={"Pick the package that suits you best"} original={<>
                 Pick the <span className="text-[#C87A31]">package</span> that
                 suits you best
               </>} /></h2>
             )}
             {currentStep === 3 && (
-              <h2 data-heading-tone="light" className="text-[#FFFFF0] text-2xl md:text-3xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="heading-6f8ffac59954" fallback={"We are excited to be part of your dream interior journey!"} original={<>
+              <h2 data-heading-tone="light" className="text-[#FFFFF0] max-sm:!text-2xl text-2xl md:text-3xl font-bold tracking-wide"><CmsText section="section-0808fc405263" entryKey="heading-6f8ffac59954" fallback={"We are excited to be part of your dream interior journey!"} original={<>
                 <span className="text-white">We are excited</span> to be part of
                 your dream interior journey!
               </>} /></h2>
@@ -1976,7 +2032,7 @@ if (!projectType) {
         </div>
 
         {/* Dynamic Body Section */}
-        <div className="bg-linear-to-b from-[#FFFFF0] to-[#EFEADA] p-6 md:p-12 grow">
+        <div className="bg-linear-to-b from-[#FFFFF0] to-[#EFEADA] p-4 sm:p-6 md:p-12 grow">
 
           {currentStep === 1 &&
           (projectType === "home" ? renderHomeStep1() : renderOfficeStep1())}
@@ -1991,16 +2047,18 @@ if (!projectType) {
 
         {/* Footer Buttons Section */}
         {currentStep < 3 && (
-          <div className="bg-[#FFFFF0] p-6 flex justify-center gap-4 border-t border-[#111111]/5">
+          // On phones the buttons stick just above the fixed bottom menu (h-12 + safe area), so Next is always in reach.
+          // z-20 keeps it under the room/office-space lists.
+          <div className="sticky bottom-[calc(3rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5rem+env(safe-area-inset-bottom))] md:static z-20 md:z-auto bg-[#FFFFF0]/95 backdrop-blur md:backdrop-blur-none p-3 sm:p-6 flex justify-center gap-3 sm:gap-4 border-t border-[#111111]/5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] md:shadow-none">
             {currentStep > 1 && (
               <button
                 onClick={handlePrev}
-                className="px-8 py-3.5 rounded-full font-semibold border-2 border-[#111111] text-[#111111] hover:bg-gray-100 transition-all"
+                className="flex-1 sm:flex-none whitespace-nowrap px-5 sm:px-8 py-3.5 rounded-full font-semibold border-2 border-[#111111] text-[#111111] hover:bg-gray-100 transition-all"
               ><CmsText section="section-0808fc405263" entryKey="text-6dde7419c890" fallback={"← Prev"} /></button>
             )}
             <button
               onClick={handleNext}
-              className="flex items-center justify-center gap-2 bg-[#111111] hover:bg-[#C87A31] text-white font-semibold py-3.5 px-14 rounded-full transition-all duration-300 shadow-xl"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 whitespace-nowrap bg-[#111111] hover:bg-[#C87A31] text-white font-semibold py-3.5 px-6 sm:px-14 rounded-full transition-all duration-300 shadow-xl"
             >
               <span><CmsText section="section-0808fc405263" entryKey="text-fc36ca3d4191" fallback={"Next"} /></span>
               <FiChevronDown className="-rotate-90" />

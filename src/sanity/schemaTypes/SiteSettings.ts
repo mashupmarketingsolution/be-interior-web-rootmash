@@ -7,8 +7,16 @@ export const SiteSettingsType = defineType({
   title: "Site Settings",
   type: "document",
   icon: ImageIcon,
-  groups: [{...ALL_FIELDS_GROUP,hidden:true},{ name: "branding", title: "Logo and favicon", default: true }, { name: "appearance", title: "Font and colours" }, { name: "navigation", title: "Menu and header button" },{name:"pricing",title:"Calculation rules"},{name:"offers",title:"Announcements and offers"}],
+  groups: [{...ALL_FIELDS_GROUP,hidden:true},{ name: "branding", title: "Logo and favicon", default: true }, { name: "appearance", title: "Font and colours" }, { name: "navigation", title: "Menu and header button" },{name:"pricing",title:"Calculation rules"},{name:"offers",title:"Announcements and offers"},{name:"language",title:"Language"}],
   fields: [
+    defineField({
+      name: "banglaEnabled",
+      group: "language",
+      title: "Show Bangla language (বাংলা)",
+      description: "ON: visitors can choose বাংলা or English (language popup and header button are shown). OFF: the whole website stays in English only — no popup, no language button, and visitors who chose Bangla before also see English. Publish to apply (takes up to 1 minute).",
+      type: "boolean",
+      initialValue: true,
+    }),
     defineField({name:"announcement",title:"Announcement / offer",type:"object",group:"offers",fields:[
       defineField({name:"enabled",title:"Show announcement",type:"boolean",initialValue:false}),
       defineField({name:"textBn",title:"Message (Bangla)",type:"string",validation:r=>r.max(180)}),

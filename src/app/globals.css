@@ -57,6 +57,28 @@ html[lang="bn"] .site-typography :is(h1, h2, [data-main-heading]) {
   .site-typography h3:not([data-main-heading]) { font-size: 1.5rem; }
 }
 
+/* Hero slider dots: phones only, kept above the fixed bottom menu and its raised Calculator button. */
+.hero-swiper .swiper-pagination {
+  bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+  z-index: 30;
+}
+.hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  opacity: 0.55;
+  transition: width 0.3s, opacity 0.3s;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .hero-swiper .swiper-pagination { display: none; }
+}
+
 .site-typography :where(.uppercase, .capitalize) {
   text-transform: none;
 }

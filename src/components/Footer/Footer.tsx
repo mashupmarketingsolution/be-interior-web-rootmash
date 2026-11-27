@@ -130,9 +130,10 @@ const footerYT = getSocialLink("YouTube");
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10 lg:gap-8 mb-10 lg:mb-16">
+        {/* Phones: 2 columns so Services and Resources sit side by side; other blocks span both */}
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 md:gap-10 lg:gap-8 mb-10 lg:mb-16">
           {/* Column 1: Branding */}
-          <div className="flex flex-col gap-6">
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-6">
               <NavLogo className="" />
 
               <p className="text-sm font-medium text-zinc-400 leading-relaxed max-w-xs"><CmsText section="section-784ee3257dd1" entryKey="text-27e1506c36d5" fallback={"Transforming your living spaces into masterpieces of comfort and style. Your vision is our expertise."} /></p>
@@ -200,25 +201,27 @@ const footerYT = getSocialLink("YouTube");
           </div>
 
           {/* Column 4: Contact */}
-          <div className="flex flex-col gap-6">
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-6">
             <h4 data-heading-tone="light" className="text-sm font-bold uppercase tracking-widest text-white"><CmsText section="section-784ee3257dd1" entryKey="heading-22302787c2fd" fallback={"Contact"} original={<>
               Contact
             </>} /></h4>
             <ul className="flex flex-col gap-4 text-sm font-medium text-zinc-400">
               <li className="flex items-start gap-3">
                 <FaPhoneAlt className="text-primary mt-1" />
-                <div className="flex flex-col gap-1">
+                {/* Phones: both numbers on one line (wraps only if there is no room); desktop keeps them stacked */}
+                <div className="flex flex-row flex-wrap items-center gap-x-2 gap-y-1 md:flex-col md:items-start md:gap-1">
                   <a
                     href={`tel:${footerNumberOne}`}
                     onClick={() => trackPhoneClick("footer_phone_1")}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-white transition-colors whitespace-nowrap"
                   >
                     {isLoading ? "..." : footerNumberOne}
                   </a>
+                  {footerNumberTwo && <span className="text-zinc-600 md:hidden" aria-hidden="true">|</span>}
                   <a
                     href={`tel:${footerNumberTwo}`}
                     onClick={() => trackPhoneClick("footer_phone_2")}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-white transition-colors whitespace-nowrap"
                   >
                     {isLoading ? "..." : footerNumberTwo}
                   </a>
@@ -244,7 +247,7 @@ const footerYT = getSocialLink("YouTube");
             </ul>
           </div>
           {/* Column 4: footer page */}
-          <div className="flex flex-col gap-6">
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-6">
             <h4 data-heading-tone="light" className="text-sm font-bold uppercase tracking-widest text-white"><CmsText section="section-784ee3257dd1" entryKey="heading-1a1b4c5699be" fallback={"Our Facebook page"} original={<>
               Our Facebook page
             </>} /></h4>

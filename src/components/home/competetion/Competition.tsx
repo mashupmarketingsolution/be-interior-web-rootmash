@@ -1,8 +1,8 @@
 "use client";
+import { LocalizedText } from "@/components/Language";
 import { CmsText, CmsLink, useCmsList, CmsSection } from "@/components/cms/Editable";
 import React from "react";
 import { Check, X, ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 export default function Competition() {
   const factors = useCmsList("section-8829bda372d5", "factors", [
@@ -51,7 +51,7 @@ export default function Competition() {
   ]);
 
   return (
-    <CmsSection section="section-8829bda372d5"><section className="bg-ivory py-24 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <CmsSection section="section-8829bda372d5"><section className="bg-ivory py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
 
         {/* Left Side Column - Impactful Typography */}
@@ -79,15 +79,15 @@ export default function Competition() {
         <div className="lg:col-span-7 order-1 lg:order-2">
           <div className="bg-white rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border border-black/5 overflow-hidden">
 
-            {/* Table Header */}
-            <div className="grid grid-cols-12 items-stretch border-b border-black/5">
-              <div className="col-span-6 p-6 flex items-center">
-                <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest"><CmsText section="section-8829bda372d5" entryKey="text-45da5b772335" fallback={"Key Factors"} /></span>
+            {/* Table Header. Phones: narrow fixed tick/cross columns so the text column gets the room. */}
+            <div className="grid grid-cols-[1fr_68px_60px] sm:grid-cols-12 items-stretch border-b border-black/5">
+              <div className="sm:col-span-6 px-4 py-4 sm:p-6 flex items-center">
+                <span className="text-[11px] sm:text-xs font-bold text-zinc-400 uppercase tracking-widest"><CmsText section="section-8829bda372d5" entryKey="text-45da5b772335" fallback={"Key Factors"} /></span>
               </div>
-              <div className="col-span-3 bg-[#111111] p-6 flex flex-col items-center justify-center text-center">
-                <span className="text-[10px] sm:text-xs font-bold text-white uppercase tracking-widest leading-tight"><CmsText section="section-8829bda372d5" entryKey="text-447e1f67af4c" fallback={"Be Interior"} /></span>
+              <div className="sm:col-span-3 bg-[#111111] px-1 py-4 sm:p-6 flex flex-col items-center justify-center text-center">
+                <span className="text-[10px] sm:text-xs font-bold text-white uppercase tracking-wider sm:tracking-widest leading-tight"><CmsText section="section-8829bda372d5" entryKey="text-447e1f67af4c" fallback={"Be Interior"} /></span>
               </div>
-              <div className="col-span-3 bg-zinc-50 p-6 flex flex-col items-center justify-center text-center">
+              <div className="sm:col-span-3 bg-zinc-50 px-1 py-4 sm:p-6 flex flex-col items-center justify-center text-center">
                 <span className="text-[10px] sm:text-xs font-bold text-zinc-400 uppercase tracking-widest leading-tight"><CmsText section="section-8829bda372d5" entryKey="text-3f2bdbd06b89" fallback={"Others"} /></span>
               </div>
             </div>
@@ -97,10 +97,10 @@ export default function Competition() {
               {factors.map((factor, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-12 items-stretch border-b border-black/5 last:border-0 hover:bg-zinc-50/50 transition-colors duration-300 group"
+                  className="grid grid-cols-[1fr_68px_60px] sm:grid-cols-12 items-stretch border-b border-black/5 last:border-0 hover:bg-zinc-50/50 transition-colors duration-300 group"
                 >
                   {/* Title & Points */}
-                  <div className="col-span-6 p-5 sm:p-6 flex flex-col justify-center">
+                  <div className="sm:col-span-6 px-4 py-4 sm:p-6 flex flex-col justify-center">
                     <h4 data-heading-tone="dark" className="font-bold text-[#111111] text-sm md:text-base mb-2  transition-colors">
                       <CmsText section="section-8829bda372d5" fallback={factor.title} />
                     </h4>
@@ -111,21 +111,21 @@ export default function Competition() {
                           className="text-xs text-zinc-500 flex items-start gap-2 leading-relaxed"
                         >
                           <span className="w-1 h-1 bg-primary/40 rounded-full shrink-0 mt-1.5"></span>
-                          {pt}
+                          <LocalizedText>{pt}</LocalizedText>
                         </li>
                       ))}
                     </ul>
                   </div>
 
                   {/* Be Interior Column (Highlight) */}
-                  <div className="col-span-3 bg-primary/5 flex items-center justify-center p-4">
-                    <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="sm:col-span-3 bg-primary/5 flex items-center justify-center p-2 sm:p-4">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Check className="w-4 h-4 text-primary stroke-[3]" />
                     </div>
                   </div>
 
                   {/* Typical / Others Column (Muted) */}
-                  <div className="col-span-3 flex items-center justify-center p-4 border-l border-black/5">
+                  <div className="sm:col-span-3 flex items-center justify-center p-2 sm:p-4 border-l border-black/5">
                     <X className="w-5 h-5 text-zinc-300 stroke-[2] group-hover:text-zinc-400 transition-colors" />
                   </div>
                 </div>

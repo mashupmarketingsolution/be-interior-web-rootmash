@@ -29,7 +29,7 @@ const Whychooseus = () => {
   ]);
 
   return (
-    <CmsSection section="section-994fa32343da"><section className="w-full py-20 px-4 bg-ivory">
+    <CmsSection section="section-994fa32343da"><section className="w-full py-12 md:py-20 px-4 bg-ivory">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Header */}
         <h2 data-heading-tone="dark" className="text-3xl md:text-5xl font-montagu text-[#111111] tracking-wide font-bold text-center mb-16"><CmsText section="section-994fa32343da" entryKey="heading-2a043c339651" fallback={"Excellence by design"} original={<>

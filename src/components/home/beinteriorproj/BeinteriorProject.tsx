@@ -58,7 +58,7 @@ const BeinteriorProject = () => {
   }
 
   return (
-    <CmsSection section="section-37b8a2c22aa5"><div className="flex flex-col w-full items-center justify-center mt-16 px-4 p-10 pb-22 lg:pb-26">
+    <CmsSection section="section-37b8a2c22aa5"><div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 py-6 md:p-10 pb-10 md:pb-22 lg:pb-26">
       <h2 data-heading-tone="dark" className="text-3xl md:text-5xl font-montagu text-[#111111] tracking-wide font-bold text-center lg:mb-16"><CmsText section="section-37b8a2c22aa5" entryKey="heading-90a082e45433" fallback={"Exclusive residential projects"} original={<>
   Exclusive{" "}
   <span className="font-medium text-inherit">residential projects</span>

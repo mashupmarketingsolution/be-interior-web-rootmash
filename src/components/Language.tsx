@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
 import { Languages } from "lucide-react";
-import { languageCookie, translate, type Language } from "@/lib/language";
+import { languageCookie, setClientLanguage, translate, type Language } from "@/lib/language";
+import { useCms } from "@/components/cms/ContentProvider";
 
 const LanguageContext = createContext<Language>("en");
 export function useLanguage() {
@@ -24,6 +25,9 @@ function selectLanguage(language: Language) {
 
 export function LanguageSwitch() {
   const next = useLanguage() === "bn" ? "en" : "bn";
+  // Admin turned Bangla off (Site Settings → Language): English only, no switch button.
+  const banglaEnabled = useCms().globals?.banglaEnabled !== false;
+  if (!banglaEnabled) return null;
   return (
     <button type="button" lang={next} onClick={() => selectLanguage(next)}
       aria-label={next === "bn" ? "বাংলা ভাষা বেছে নিন" : "Switch to English"}
@@ -34,6 +38,8 @@ export function LanguageSwitch() {
 }
 
 export function LanguageProvider({ initialLanguage, children }: { initialLanguage?: Language; children: ReactNode }) {
+  // Keep client-side data fetches in the same language the server rendered.
+  setClientLanguage(initialLanguage);
   const chooser = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = chooser.current;

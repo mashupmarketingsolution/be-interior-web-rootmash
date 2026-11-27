@@ -49,7 +49,7 @@ const HappyCustomers = () => {
     console.log("client review", result);
   }
   return (
-    <CmsSection section="section-6bda2feda9af"><div className="flex flex-col w-full items-center justify-center mt-16 px-4 p-10 ">
+    <CmsSection section="section-6bda2feda9af"><div className="flex flex-col w-full items-center justify-center mt-6 md:mt-16 px-4 py-6 md:p-10 ">
       <h2 data-heading-tone="dark" className="text-2xl md:text-3xl lg:text-5xl font-montagu text-secondary tracking-wide font-bold "><CmsText section="section-6bda2feda9af" entryKey="heading-07a2a08b97a8" fallback={"Trusted by visionaries"} original={<>
         Trusted <span className="text-inherit">by visionaries</span>
       </>} /></h2>

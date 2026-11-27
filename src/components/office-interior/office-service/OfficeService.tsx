@@ -25,7 +25,7 @@ const OfficeService = () => {
   ]);
 
   return (
-    <CmsSection section="section-8abdd6e09c4b"><section className="w-full bg-ivory py-24 px-6 md:px-12 lg:px-20">
+    <CmsSection section="section-8abdd6e09c4b"><section className="w-full bg-ivory py-14 md:py-24 px-6 md:px-12 lg:px-20">
       <div className="max-w-6xl mx-auto">
         {/* Simple & Clean Header */}
         <div className="text-center mb-16">

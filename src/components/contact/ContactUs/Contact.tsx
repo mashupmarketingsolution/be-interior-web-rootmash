@@ -45,7 +45,7 @@ export default function ExperienceCenter() {
 
   if (isLoading) {
     return (
-      <CmsSection section="section-08e64b4ac0a4"><section className="bg-ivory text-[#111111] py-20 px-6 lg:px-20 min-h-[500px] flex items-center justify-center">
+      <CmsSection section="section-08e64b4ac0a4"><section className="bg-ivory text-[#111111] py-12 md:py-20 px-6 lg:px-20 min-h-[500px] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-12 h-12 animate-spin text-primary" />
           <p className="text-sm text-zinc-500 font-medium tracking-widest uppercase"><CmsText section="section-08e64b4ac0a4" entryKey="text-b4166eca4bc5" fallback={"Loading experience center..."} /></p>
@@ -56,7 +56,7 @@ export default function ExperienceCenter() {
 
   if (isError) {
     return (
-      <CmsSection section="section-08e64b4ac0a4"><section className="bg-[#FAF5E9] text-[#111111] py-20 px-6 lg:px-20 min-h-[500px] flex items-center justify-center">
+      <CmsSection section="section-08e64b4ac0a4"><section className="bg-[#FAF5E9] text-[#111111] py-12 md:py-20 px-6 lg:px-20 min-h-[500px] flex items-center justify-center">
         <div className="flex flex-col items-center max-w-md text-center p-8 bg-white border border-black/5 rounded-3xl shadow-xl">
           <AlertCircle className="w-14 h-14 text-red-500 mb-4" />
           <h3 data-heading-tone="dark" className="text-xl font-bold mb-2"><CmsText section="section-08e64b4ac0a4" entryKey="heading-abbdc4ff1e33" fallback={"Failed to load information"} original={<>Failed to load information</>} /></h3>
@@ -73,7 +73,7 @@ export default function ExperienceCenter() {
   const contact = data?.result?.[0];
 
   return (
-    <CmsSection section="section-08e64b4ac0a4"><section className="bg-[#FAF5E9] text-[#111111] py-24 px-6 lg:px-20 overflow-hidden">
+    <CmsSection section="section-08e64b4ac0a4"><section className="bg-[#FAF5E9] text-[#111111] py-14 md:py-24 px-6 lg:px-20 overflow-hidden">
       <div className="max-w-7xl mx-auto">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
