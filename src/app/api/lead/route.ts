@@ -7,7 +7,10 @@ import { validateLead } from "@/lib/lead-validation";
 const attempts = new Map<string, { count: number; expires: number }>();
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
-  if (origin && origin !== new URL(req.url).origin && origin !== process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")) {
+  const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  // The site is also reachable at www., so accept that variant of the configured origin.
+  const allowedOrigins = siteOrigin ? [siteOrigin, siteOrigin.replace("://", "://www.")] : [];
+  if (origin && origin !== new URL(req.url).origin && !allowedOrigins.includes(origin)) {
     return NextResponse.json({ success: false, error: "Please submit from our website." }, { status: 403 });
   }
   if (!req.headers.get("content-type")?.includes("application/json")) return NextResponse.json({ success: false, error: "Expected JSON." }, { status: 415 });

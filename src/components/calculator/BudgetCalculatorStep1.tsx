@@ -39,6 +39,9 @@ const options3BHK = [
 // Readable flat type for an internal id like "3bhk" (ids stay the same for pricing).
 const flatTypeLabel = (id: string) => `${parseInt(id) || ""}${id.startsWith("6") ? "+" : ""} Bedroom Flat`;
 
+// Admins may type prices as "2,50,000" or in Bangla digits; read them as plain numbers.
+const parsePrice = (price: unknown) => Number(String(price ?? "").replace(/[০-৯]/g, d => String("০১২৩৪৫৬৭৮৯".indexOf(d))).replace(/[^\d.]/g, "")) || 0;
+
 const options4BHK = [
   ...options3BHK,
   { id: "5bhk", label: "5 Bedroom Flat (5 bedrooms + drawing + kitchen)" },
@@ -542,6 +545,13 @@ const projectInfo =
       delete newRooms[room];
       setSelectedRooms(newRooms);
     } else {
+      // A flat has one kitchen: Kitchen and Open Kitchen can't both be priced.
+      const otherKitchen = room === "Kitchen" ? "Open Kitchen" : room === "Open Kitchen" ? "Kitchen" : null;
+      if (otherKitchen && selectedRooms[otherKitchen]) {
+        return triggerError(
+          language === "bn" ? "কিচেন অথবা ওপেন কিচেন – যেকোনো একটি বেছে নিন।" : "Please choose either Kitchen or Open Kitchen, not both.",
+        );
+      }
       if (isBedroom) {
         if (getTotalBedrooms() >= maxBedrooms) {
           return triggerError(
@@ -1862,7 +1872,7 @@ if (targetBudgetRange && officeEstimatedCost > 0) {
       (total, currentItem) => {
         const quantity = selectedRooms[currentItem.name] || 0;
 
-        const itemTotalPrice = Number(currentItem.price || 0) * quantity;
+        const itemTotalPrice = parsePrice(currentItem.price) * quantity;
 
         return total + itemTotalPrice;
       },
@@ -1879,7 +1889,7 @@ if (targetBudgetRange && officeEstimatedCost > 0) {
     premiumTotalPrice = premiumPackageItems[0].packageitems.reduce(
       (total, currentItem) => {
         const quantity = selectedRooms[currentItem.name] || 0;
-        const itemTotalPrice = Number(currentItem.price || 0) * quantity;
+        const itemTotalPrice = parsePrice(currentItem.price) * quantity;
         return total + itemTotalPrice;
       },
       0,
@@ -1895,7 +1905,7 @@ if (targetBudgetRange && officeEstimatedCost > 0) {
     luxuryTotalPrice = luxurypackageItems[0].packageitems.reduce(
       (total, currentItem) => {
         const quantity = selectedRooms[currentItem.name] || 0;
-        const itemTotalPrice = Number(currentItem.price || 0) * quantity;
+        const itemTotalPrice = parsePrice(currentItem.price) * quantity;
         return total + itemTotalPrice;
       },
       0,
