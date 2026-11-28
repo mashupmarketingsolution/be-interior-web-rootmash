@@ -708,5 +708,19 @@
   "mobile financial services": "মোবাইল ফাইন্যান্সিয়াল সার্ভিস (বিকাশ, নগদ ইত্যাদি)",
   "founder": "প্রতিষ্ঠাতা",
   "promise 0": "প্রতিশ্রুতি ০",
-  "founder & managing director": "প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক"
+  "founder & managing director": "প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক",
+  "1 bedroom flat": "১ বেডরুমের ফ্ল্যাট",
+  "2 bedroom flat": "২ বেডরুমের ফ্ল্যাট",
+  "3 bedroom flat": "৩ বেডরুমের ফ্ল্যাট",
+  "4 bedroom flat": "৪ বেডরুমের ফ্ল্যাট",
+  "5 bedroom flat": "৫ বেডরুমের ফ্ল্যাট",
+  "6+ bedroom flat": "৬+ বেডরুমের ফ্ল্যাট",
+  "2 bedroom flat (2 bedrooms + drawing + kitchen)": "২ বেডরুমের ফ্ল্যাট (২টি বেডরুম + ড্রয়িং + কিচেন)",
+  "3 bedroom flat (3 bedrooms + drawing + kitchen)": "৩ বেডরুমের ফ্ল্যাট (৩টি বেডরুম + ড্রয়িং + কিচেন)",
+  "4 bedroom flat (4 bedrooms + drawing + kitchen)": "৪ বেডরুমের ফ্ল্যাট (৪টি বেডরুম + ড্রয়িং + কিচেন)",
+  "5 bedroom flat (5 bedrooms + drawing + kitchen)": "৫ বেডরুমের ফ্ল্যাট (৫টি বেডরুম + ড্রয়িং + কিচেন)",
+  "select flat type": "ফ্ল্যাটের ধরন বেছে নিন",
+  "flat type – how many bedrooms?": "ফ্ল্যাটের ধরন – কয়টি বেডরুম?",
+  "please enter your flat size and select your flat type.": "ফ্ল্যাটের আয়তন লিখুন ও ফ্ল্যাটের ধরন বেছে নিন।",
+  "estimate your flat interior based on size, number of bedrooms, rooms and package.": "ফ্ল্যাটের সাইজ, বেডরুমের সংখ্যা, রুম ও প্যাকেজ অনুযায়ী আপনার ইন্টেরিয়রের খরচ জানুন।"
 }

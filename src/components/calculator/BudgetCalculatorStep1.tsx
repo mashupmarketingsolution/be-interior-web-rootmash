@@ -31,14 +31,17 @@ import { useSearchParams } from "next/navigation";
 
 // --- Data Arrays ---
 const options3BHK = [
-  { id: "2bhk", label: "2BHK (2 bedrooms, 1 drawing, 1 kitchen)" },
-  { id: "3bhk", label: "3BHK (3 bedrooms, 1 drawing, 1 kitchen)" },
-  { id: "4bhk", label: "4BHK (4 bedrooms, 1 drawing, 1 kitchen)" },
+  { id: "2bhk", label: "2 Bedroom Flat (2 bedrooms + drawing + kitchen)" },
+  { id: "3bhk", label: "3 Bedroom Flat (3 bedrooms + drawing + kitchen)" },
+  { id: "4bhk", label: "4 Bedroom Flat (4 bedrooms + drawing + kitchen)" },
 ];
+
+// Readable flat type for an internal id like "3bhk" (ids stay the same for pricing).
+const flatTypeLabel = (id: string) => `${parseInt(id) || ""}${id.startsWith("6") ? "+" : ""} Bedroom Flat`;
 
 const options4BHK = [
   ...options3BHK,
-  { id: "5bhk", label: "5BHK (5 bedrooms, 1 drawing, 1 kitchen)" },
+  { id: "5bhk", label: "5 Bedroom Flat (5 bedrooms + drawing + kitchen)" },
 ];
 
 const flatSizes = [
@@ -311,7 +314,7 @@ const officeEstimatedCost =
     if (projectType === "home") {
       if (!Number.isFinite(Number(selectedSize)) || Number(selectedSize) <= 0 || !selectedBHK) {
         return triggerError(
-          "Please enter your flat size and select a BHK type.",
+          "Please enter your flat size and select your flat type.",
         );
       }
 
@@ -488,7 +491,7 @@ const projectInfo =
     : [
         "Project Type: Home Interior",
         `Area: ${selectedSize} sft`,
-        `BHK: ${selectedBHK.toUpperCase()}`,
+        `Flat type: ${flatTypeLabel(selectedBHK)}`,
         `Rooms: ${roomSummary}`,
         `Total Rooms: ${totalRooms}`,
         `Package: ${
@@ -542,7 +545,7 @@ const projectInfo =
       if (isBedroom) {
         if (getTotalBedrooms() >= maxBedrooms) {
           return triggerError(
-            language === "bn" ? `নির্বাচিত ফ্ল্যাটে সর্বোচ্চ ${maxBedrooms.toLocaleString(numberLocale)}টি শয়নকক্ষ বেছে নিতে পারবেন।` : `You can only select up to ${maxBedrooms} bedrooms based on your ${selectedBHK.toUpperCase()} selection.`,
+            language === "bn" ? `নির্বাচিত ফ্ল্যাটে সর্বোচ্চ ${maxBedrooms.toLocaleString(numberLocale)}টি শয়নকক্ষ বেছে নিতে পারবেন।` : `You can only select up to ${maxBedrooms} bedrooms based on your ${flatTypeLabel(selectedBHK)} selection.`,
           );
         }
       }
@@ -617,7 +620,7 @@ const projectInfo =
           Home interior
         </>} /></h3>
 
-        <p className="text-sm text-zinc-500 leading-relaxed"><CmsText section="section-0808fc405263" entryKey="text-1b28234f22f3" fallback={"Estimate your flat interior based on size, BHK, rooms and package."} /></p>
+        <p className="text-sm text-zinc-500 leading-relaxed"><CmsText section="section-0808fc405263" entryKey="text-1b28234f22f3" fallback={"Estimate your flat interior based on size, number of bedrooms, rooms and package."} /></p>
         <div className="mt-5 md:hidden flex items-center justify-between rounded-xl bg-[#C87A31] px-4 py-3 text-white font-semibold text-sm">
         <span><CmsText section="section-0808fc405263" entryKey="text-3c0c9164243f" fallback={"Start home estimate"} /></span>
         <span>→</span>
@@ -688,20 +691,20 @@ const renderHomeStep1 = () => (
     </div>
 
     <div>
-      <label className="block text-sm font-semibold text-zinc-700 mb-2"><CmsText section="section-0808fc405263" entryKey="text-66c8c8575808" fallback={"BHK type"} /></label>
+      <label className="block text-sm font-semibold text-zinc-700 mb-2"><CmsText section="section-0808fc405263" entryKey="text-66c8c8575808" fallback={"Flat type – how many bedrooms?"} /></label>
 
       <select
         value={selectedBHK}
         onChange={(e) => setSelectedBHK(e.target.value)}
         className="w-full px-4 py-4 rounded-xl bg-white border-2 border-transparent focus:border-[#C87A31] outline-none"
       >
-        <option value=""><LocalizedText>{"Select BHK"}</LocalizedText></option>
-        <option value="1bhk"><LocalizedText>{"1 BHK"}</LocalizedText></option>
-        <option value="2bhk"><LocalizedText>{"2 BHK"}</LocalizedText></option>
-        <option value="3bhk"><LocalizedText>{"3 BHK"}</LocalizedText></option>
-        <option value="4bhk"><LocalizedText>{"4 BHK"}</LocalizedText></option>
-        <option value="5bhk"><LocalizedText>{"5 BHK"}</LocalizedText></option>
-        <option value="6bhk"><LocalizedText>{"6+ BHK"}</LocalizedText></option>
+        <option value=""><LocalizedText>{"Select flat type"}</LocalizedText></option>
+        <option value="1bhk"><LocalizedText>{"1 Bedroom Flat"}</LocalizedText></option>
+        <option value="2bhk"><LocalizedText>{"2 Bedroom Flat"}</LocalizedText></option>
+        <option value="3bhk"><LocalizedText>{"3 Bedroom Flat"}</LocalizedText></option>
+        <option value="4bhk"><LocalizedText>{"4 Bedroom Flat"}</LocalizedText></option>
+        <option value="5bhk"><LocalizedText>{"5 Bedroom Flat"}</LocalizedText></option>
+        <option value="6bhk"><LocalizedText>{"6+ Bedroom Flat"}</LocalizedText></option>
       </select>
     </div>
 
@@ -960,7 +963,7 @@ const renderOfficeStep1 = () => (
                 {isSelected && selectedBHK && !isOpen && (
                   <div className="ml-8 mt-1 flex items-center gap-1.5 text-xs font-medium text-[#C87A31]">
                     <FiCheckCircle />
-                    <span>{selectedBHK.toUpperCase()}<CmsText section="section-0808fc405263" entryKey="text-d03c2e854073" fallback={" Selected"} /></span>
+                    <span><LocalizedText>{flatTypeLabel(selectedBHK)}</LocalizedText><CmsText section="section-0808fc405263" entryKey="text-d03c2e854073" fallback={" Selected"} /></span>
                   </div>
                 )}
               </div>

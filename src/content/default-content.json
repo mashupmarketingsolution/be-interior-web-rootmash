@@ -591,28 +591,28 @@
           "_type": "copy",
           "key": "copy-a557642",
           "label": "Label — 2BHK (2 bedrooms, 1 drawing, 1 kitchen)",
-          "value": "2BHK (2 bedrooms, 1 drawing, 1 kitchen)"
+          "value": "2 Bedroom Flat (2 bedrooms + drawing + kitchen)"
         },
         {
           "_key": "copy-81b9e036",
           "_type": "copy",
           "key": "copy-81b9e036",
           "label": "Label — 3BHK (3 bedrooms, 1 drawing, 1 kitchen)",
-          "value": "3BHK (3 bedrooms, 1 drawing, 1 kitchen)"
+          "value": "3 Bedroom Flat (3 bedrooms + drawing + kitchen)"
         },
         {
           "_key": "copy-b48cec5e",
           "_type": "copy",
           "key": "copy-b48cec5e",
           "label": "Label — 4BHK (4 bedrooms, 1 drawing, 1 kitchen)",
-          "value": "4BHK (4 bedrooms, 1 drawing, 1 kitchen)"
+          "value": "4 Bedroom Flat (4 bedrooms + drawing + kitchen)"
         },
         {
           "_key": "copy-159b006a",
           "_type": "copy",
           "key": "copy-159b006a",
           "label": "Label — 5BHK (5 bedrooms, 1 drawing, 1 kitchen)",
-          "value": "5BHK (5 bedrooms, 1 drawing, 1 kitchen)"
+          "value": "5 Bedroom Flat (5 bedrooms + drawing + kitchen)"
         },
         {
           "_key": "copy-d1a086",
@@ -871,7 +871,7 @@
           "_type": "copy",
           "key": "text-1b28234f22f3",
           "label": "Text — Estimate your flat interior based on size, BHK, rooms and package",
-          "value": "Estimate your flat interior based on size, BHK, rooms and package."
+          "value": "Estimate your flat interior based on size, number of bedrooms, rooms and package."
         },
         {
           "_key": "text-3c0c9164243f",
