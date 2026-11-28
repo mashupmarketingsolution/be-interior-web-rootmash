@@ -1407,7 +1407,7 @@ const officePackages = [...(officePackageData?.result || [])].sort(
            <p className="text-sm md:text-base font-semibold text-[#111111] leading-relaxed">
             {projectType === "home" ? (
               <>
-                {selectedSize}<CmsText section="section-0808fc405263" entryKey="text-c0d60051775c" fallback={" sft · "} />{selectedBHK.toUpperCase()} ·{" "}
+                {selectedSize}<CmsText section="section-0808fc405263" entryKey="text-c0d60051775c" fallback={" sft · "} />{t(flatTypeLabel(selectedBHK))} ·{" "}
                 {Object.values(selectedRooms).reduce((sum, qty) => sum + qty, 0)}<CmsText section="section-0808fc405263" entryKey="text-4a9ef7a13564" fallback={" Rooms ·"} />{" "}
                 {selectedPackage
                   ? t(selectedPackage.charAt(0).toUpperCase() + selectedPackage.slice(1))
