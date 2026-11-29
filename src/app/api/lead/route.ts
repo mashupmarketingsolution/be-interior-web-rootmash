@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { createClient } from "next-sanity";
 import { createHash, randomUUID } from "node:crypto";
 import { validateLead } from "@/lib/lead-validation";
+import { sendLeadAlert } from "@/lib/lead-alert";
 
 // Best-effort per-process throttling; production edge/WAF limits should supplement this.
 const attempts = new Map<string, { count: number; expires: number }>();
@@ -30,7 +31,14 @@ export async function POST(req: NextRequest) {
   if (!process.env.SANITY_WRITE_TOKEN) return NextResponse.json({ success: false, error: "Enquiries are temporarily unavailable. Please call us or try again later." }, { status: 503 });
   try {
     const client = createClient({ projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID, dataset: process.env.NEXT_PUBLIC_SANITY_DATASET, apiVersion: "2026-06-12", useCdn: false, token: process.env.SANITY_WRITE_TOKEN });
-    await client.createIfNotExists({ _id: "drafts.lead." + eventId, _type: "leads", status: "new", receivedAt: new Date().toISOString(), ...lead });
+    const receivedAt = new Date().toISOString();
+    const saved = await client.createIfNotExists({ _id: "drafts.lead." + eventId, _type: "leads", status: "new", receivedAt, ...lead });
+    // A retried submission returns the earlier record, so it is not alerted twice.
+    // The enquiry is already stored: an email failure must never fail the visitor's submission.
+    if (saved.receivedAt === receivedAt) after(async () => {
+      try { if (!await sendLeadAlert(lead, receivedAt)) console.warn("Lead alert email is not configured"); }
+      catch (error) { console.error("Lead alert email failed", (error as { code?: string }).code || "unknown"); }
+    });
     return NextResponse.json({ success: true, eventId }, { status: 200, headers: { "Cache-Control": "no-store" } });
   } catch {
     console.error("Lead storage failed");
