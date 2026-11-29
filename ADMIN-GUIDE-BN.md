@@ -25,6 +25,7 @@ Admin: https://web.beinterior.com.bd/beinterior/studio
 | Project/review/team দেখানো, লুকানো, order | সংশ্লিষ্ট document-এর Show on website / Display order |
 | Lead status, দায়িত্ব, follow-up, notes | Leads; enquiries auto-save হয়, Publish করবেন না |
 | Lead filter এবং CSV | উপরের Enquiries tab |
+| Test/পুরনো Lead delete (একটা বা একসাথে অনেকগুলো) | উপরের Enquiries tab → tick → Delete selected; আগে Download backup CSV নিন |
 
 ## লেখা/ছবি বদলানো
 
