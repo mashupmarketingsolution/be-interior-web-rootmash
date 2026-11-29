@@ -7,7 +7,7 @@ export type CmsContact = { _id?: string; WhatsAppNumber?: string; footercontactn
 export type CmsSectionDoc = { _id: string; _type: "siteSection"; title: string; previewPath?: string; enabled?: boolean; slideDelay?: number; slides?: CmsSlide[]; texts?: CmsTextEntry[]; images?: CmsImageEntry[]; links?: CmsLinkEntry[]; lists?: { key: string; label: string; items: CmsCard[] }[] };
 export type CmsPageBlock = { _key: string; kind: "existing" | "text" | "faq" | "cta" | "gallery"; sectionId?: string; title?: string; enabled?: boolean; body?: string; href?: string; buttonLabel?: string; url?: string; questions?: { _key: string; question: string; answer: string }[]; pictures?: { _key: string; url: string; alt?: string }[] };
 export type CmsPageDoc = { _id: string; _type: "sitePage"; title: string; titleBn?: string; path: string; updatedDate?: string; sections?: CmsPageBlock[]; seo?: { title?: string; description?: string; noIndex?: boolean; image?: string } };
-export type CmsGlobals = {banglaEnabled?:boolean;logo?:{url?:string;alt?:string;width?:number;height?:number}|null;pricing?:{interiorMultiplier?:number;furnitureMultiplier?:number;completeMultiplier?:number};announcement?:{enabled?:boolean;text?:string;href?:string;startsAt?:string;endsAt?:string}};
+export type CmsGlobals = {banglaEnabled?:boolean;hidePrices?:boolean;logo?:{url?:string;alt?:string;width?:number;height?:number}|null;pricing?:{interiorMultiplier?:number;furnitureMultiplier?:number;completeMultiplier?:number};announcement?:{enabled?:boolean;text?:string;href?:string;startsAt?:string;endsAt?:string}};
 export type CmsBundle = {globals?:CmsGlobals; sections: CmsSectionDoc[]; pages: CmsPageDoc[]; contact?: CmsContact };
 export const emptyCms: CmsBundle = { sections: [], pages: [] };
 
@@ -25,7 +25,7 @@ export function safeContentImage(value: unknown): value is string {
   return typeof value === "string" && ((value.startsWith("/") && !value.startsWith("//")) || value.startsWith("https://cdn.sanity.io/images/"));
 }
 export const cmsQuery = `{
-  "globals":*[_id == "siteSettings"][0]{pricing,announcement,banglaEnabled,
+  "globals":*[_id == "siteSettings"][0]{pricing,announcement,banglaEnabled,hidePrices,
     "logo":logo{alt,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}},
   "sections": *[_type == "siteSection" && !(_id in path("drafts.**"))]{
     _id,_type,title,previewPath,enabled,slideDelay,texts,links,
