@@ -23,7 +23,7 @@ Admin: https://web.beinterior.com.bd/beinterior/studio
 | Office package-এর rate/description/inclusions/add-ons | Office Package Type |
 | Package card-এর features, ছবি, highlight | সংশ্লিষ্ট Package Type → Website package fields |
 | Project/review/team দেখানো, লুকানো, order | সংশ্লিষ্ট document-এর Show on website / Display order |
-| Lead status, দায়িত্ব, follow-up, notes | Leads; enquiries auto-save হয়, Publish করবেন না |
+| Lead status, দায়িত্ব, follow-up, notes, Call, WhatsApp | উপরের Enquiries tab → Open → Save; Publish করবেন না |
 | Lead filter এবং CSV | উপরের Enquiries tab |
 | Test/পুরনো Lead delete (একটা বা একসাথে অনেকগুলো) | উপরের Enquiries tab → tick → Delete selected; আগে Download backup CSV নিন |
 
