@@ -28,6 +28,7 @@ import {
 import { trackLead } from "@/components/Analytics/dataLayer";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
+import { packageId, packageLabel, parsePrice } from "@/lib/price";
 
 // --- Data Arrays ---
 const options3BHK = [
@@ -39,8 +40,6 @@ const options3BHK = [
 // Readable flat type for an internal id like "3bhk" (ids stay the same for pricing).
 const flatTypeLabel = (id: string) => `${parseInt(id) || ""}${id.startsWith("6") ? "+" : ""} Bedroom Flat`;
 
-// Admins may type prices as "2,50,000" or in Bangla digits; read them as plain numbers.
-const parsePrice = (price: unknown) => Number(String(price ?? "").replace(/[০-৯]/g, d => String("০১২৩৪৫৬৭৮৯".indexOf(d))).replace(/[^\d.]/g, "")) || 0;
 
 const options4BHK = [
   ...options3BHK,
@@ -99,6 +98,7 @@ export interface PackageItem {
 }
 export interface PackageResult {
   packagename: string;
+  priceOnRequest?: boolean;
   packageitems: PackageItem[];
 }
 
@@ -115,6 +115,7 @@ export interface OfficePackageItem {
 
 export interface OfficePackageResult {
   packagename: string;
+  priceOnRequest?: boolean;
   ratePerSft: number;
   description?: string;
   inclusions?: string[];
@@ -178,11 +179,12 @@ const {
       throw new Error("Office package fetch failed");
     }
 
-    return res.data;
+    return { ...res.data, result: (res.data.result || []).map((pkg: OfficePackageResult) => ({ ...pkg, packagename: packageId(pkg.packagename) })) };
   },
 });
 
-  const fetchResult = data?.result || [];
+  // Names are matched in lowercase, so "Essential" and "essential" in the admin both work.
+  const fetchResult = (data?.result || []).map((pkg) => ({ ...pkg, packagename: packageId(pkg.packagename) }));
 
   const essentialpackageItems = fetchResult.filter((item) => {
     if (item.packagename === "essential") {
@@ -311,6 +313,16 @@ const officeEstimatedCost =
       selectedOfficePackage.ratePerSft *
       officeScopeMultiplier
     : 0;
+
+// Show "Call us for budget" instead of an amount when the admin hid the price, for Custom,
+// or when any chosen room has no usable price (a partial total would mislead the customer).
+const hidePrices = useCms().globals?.hidePrices === true;
+const homePackage = fetchResult.find((pkg) => pkg.packagename === selectedPackage);
+const callText = selectedPackage === "custom" ? "Call us for a custom quote" : "Call us for budget";
+const callForBudget = hidePrices || (projectType === "office"
+  ? selectedOfficePackage?.priceOnRequest === true || !(officeEstimatedCost > 0)
+  : !homePackage || homePackage.priceOnRequest === true || Object.entries(selectedRooms).some(([room, qty]) =>
+      qty > 0 && !(parsePrice(homePackage.packageitems?.find((item) => item.name === room)?.price) > 0)));
   // --- Handlers ---
   const handleNext = () => {
     if (currentStep === 1) {
@@ -485,9 +497,9 @@ const projectInfo =
         }`,
         `Target Budget: ${targetBudget || "Not decided yet"}`,
         `Estimated Cost: ${
-          officeEstimatedCost > 0
-            ? `${officeEstimatedCost.toLocaleString("en-IN")} Tk`
-            : "Rate not configured yet"
+          callForBudget
+            ? callText
+            : `${officeEstimatedCost.toLocaleString("en-IN")} Tk`
         }`,
         "Source: Budget Calculator",
       ].join("\n")
@@ -502,9 +514,9 @@ const projectInfo =
           selectedPackage.slice(1)
         }`,
         `Estimated Cost: ${
-          estimatedCost > 0
-            ? `${estimatedCost.toLocaleString("en-IN")} Tk`
-            : "Depends on requirement"
+          callForBudget
+            ? callText
+            : `${estimatedCost.toLocaleString("en-IN")} Tk`
         }`,
         "Source: Budget Calculator",
       ].join("\n");
@@ -1340,7 +1352,7 @@ const officePackages = [...(officePackageData?.result || [])].sort(
                   <p className="text-xs uppercase tracking-widest text-[#C87A31] font-semibold"><CmsText section="section-0808fc405263" entryKey="text-48eb2faff774" fallback={"Office package"} /></p>
 
                   <h3 data-heading-tone="dark" className="text-xl font-bold text-[#111111] capitalize mt-1">
-                    {t(pkg.packagename)}
+                    {t(packageLabel(pkg.packagename))}
                   </h3>
                 </div>
 
@@ -1535,7 +1547,7 @@ const renderOfficeResult = () => {
 
 let budgetComparisonMessage = "";
 
-if (targetBudgetRange && officeEstimatedCost > 0) {
+if (targetBudgetRange && !callForBudget) {
   if (officeEstimatedCost < targetBudgetRange.min) {
     budgetComparisonMessage =
       "Your preliminary estimate is below your target budget range.";
@@ -1572,9 +1584,9 @@ if (targetBudgetRange && officeEstimatedCost > 0) {
         </div>
         <p className="text-sm text-zinc-500 mb-1"><CmsText section="section-0808fc405263" entryKey="text-1d944c6f4250" fallback={"Scope-adjusted preliminary estimate"} /></p>
         <p className="text-3xl md:text-4xl font-bold text-[#C87A31] mt-3">
-          {officeEstimatedCost > 0
-            ? `৳${officeEstimatedCost.toLocaleString(numberLocale)}`
-            : t("Rate not configured yet")}
+          {callForBudget
+            ? t(callText)
+            : `৳${officeEstimatedCost.toLocaleString(numberLocale)}`}
         </p>
       </div>
 
@@ -1997,19 +2009,21 @@ if (!projectType) {
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                     <div>
                       <p className="text-sm font-medium text-zinc-500 mb-1">
-                        <CmsText section="section-0808fc405263" fallback={projectType === "office"
+                        <CmsText section="section-0808fc405263" fallback={callForBudget
+                          ? "Thank you! We have received your request"
+                          : projectType === "office"
                           ? "Your Office Estimate Is Ready"
                           : "Your Estimate Is Ready"} />
                       </p>
 
                       <h2 data-heading-tone="dark" className="text-2xl font-semibold text-zinc-800 mb-2 capitalize">
-                        {selectedPackage}<CmsText section="section-0808fc405263" entryKey="text-af7a9fc593fc" fallback={" package"} /></h2>
+                        {t(packageLabel(selectedPackage))}<CmsText section="section-0808fc405263" entryKey="text-af7a9fc593fc" fallback={" package"} /></h2>
 
                       <p className="text-3xl font-bold text-primary">
-                        {projectType === "office"
-                          ? officeEstimatedCost > 0
-                            ? `৳${officeEstimatedCost.toLocaleString(numberLocale)}`
-                            : t("Rate not configured yet")
+                        {callForBudget
+                          ? t(callText)
+                          : projectType === "office"
+                          ? `৳${officeEstimatedCost.toLocaleString(numberLocale)}`
                           : selectedPackage === "essential"
                             ? `${essentialTotalPrice.toLocaleString(numberLocale)} ${t("Tk")}`
                             : selectedPackage === "premium"
@@ -2020,7 +2034,9 @@ if (!projectType) {
                       </p>
 
                       <p className="text-sm text-zinc-500 mt-2">
-                        <CmsText section="section-0808fc405263" fallback={projectType === "office"
+                        <CmsText section="section-0808fc405263" fallback={callForBudget
+                          ? "Your budget depends on measurements, materials and design. Please call us and we will share it with you."
+                          : projectType === "office"
                           ? "Preliminary office interior planning estimate"
                           : "Preliminary estimate based on your selected rooms and package. Final quotation may vary based on measurements, materials, design details and site conditions."} />
                       </p>

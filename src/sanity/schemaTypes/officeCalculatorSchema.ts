@@ -1,5 +1,6 @@
 import { banglaText, banglaList } from "./banglaFields";
 import { defineField, defineType } from "sanity";
+import { packageLabel } from "../../lib/price";
 import { Building2 } from "lucide-react";
 
 export const OfficePackageSchema = defineType({
@@ -12,6 +13,7 @@ export const OfficePackageSchema = defineType({
     defineField({name:"enabled",title:"Show package",type:"boolean",initialValue:true}),
     defineField({name:"sortOrder",title:"Display order",type:"number",initialValue:0}),
     defineField({name:"featured",title:"Highlight package",type:"boolean"}),
+    defineField({name:"priceOnRequest",title:"Hide price (Call us for budget)",description:"ON: visitors see 'Call us for budget' and the call button instead of an amount. Saved prices are kept. Publish to apply.",type:"boolean",initialValue:false}),
     banglaText("description", "Package description"),
     banglaList("inclusions", "Inclusions"),
     banglaList("exclusions", "Exclusions"),
@@ -107,7 +109,7 @@ export const OfficePackageSchema = defineType({
       const { title, subtitle } = selection;
 
       return {
-        title,
+        title: packageLabel(title),
         subtitle: subtitle ? `BDT ${subtitle}/sft` : "",
       };
     },

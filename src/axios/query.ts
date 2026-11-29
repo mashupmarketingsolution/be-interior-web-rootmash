@@ -134,12 +134,12 @@ export const allBlogQuery = encodeURIComponent(`*[_type == "blogs"]{
 }`);
 
 export const packageQuery = encodeURIComponent(`*[_type == "packageType" && enabled != false] | order(sortOrder asc, _createdAt asc){
-  packagename,
+  packagename, priceOnRequest,
   packageitems, marketingFeatures, marketingFeaturesBn, featured
 }`);
 export const officePackageQuery = encodeURIComponent(`
   *[_type == "officePackageType" && enabled != false] | order(sortOrder asc, _createdAt asc){
-    packagename,
+    packagename, priceOnRequest,
     ratePerSft,
     description, descriptionBn,
     inclusions, inclusionsBn,

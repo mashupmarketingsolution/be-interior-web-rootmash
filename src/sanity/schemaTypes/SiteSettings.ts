@@ -25,6 +25,7 @@ export const SiteSettingsType = defineType({
       defineField({name:"startsAt",title:"Start date / time (optional)",type:"datetime"}),
       defineField({name:"endsAt",title:"End date / time (optional)",type:"datetime"})
     ]}),
+    defineField({name:"hidePrices",title:"Hide ALL prices for now (Call us for budget)",group:"pricing",description:"ON: the website stays open, but every home and office package shows 'Call us for budget'. Saved prices are kept. Publish to apply (takes up to 1 minute).",type:"boolean",initialValue:false}),
     defineField({name:"pricing",title:"Office calculation rules",type:"object",group:"pricing",description:"Multiplier applied to the package rate per square foot. Changes affect new estimates immediately after Publish.",fields:[
       defineField({name:"interiorMultiplier",title:"Interior work only",type:"number",initialValue:0.65,validation:r=>r.min(0).max(5)}),
       defineField({name:"furnitureMultiplier",title:"Furniture only",type:"number",initialValue:0.4,validation:r=>r.min(0).max(5)}),

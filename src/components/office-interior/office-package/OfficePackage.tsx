@@ -4,6 +4,9 @@ import Image from "next/image";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { officePackageItemsApi } from "@/axios/axios";
+import { packageLabel } from "@/lib/price";
+import { useCms } from "@/components/cms/ContentProvider";
+import { LocalizedText } from "@/components/Language";
 import { FaRegStar, FaCrown } from "react-icons/fa";
 import { LuGem } from "react-icons/lu";
 
@@ -62,8 +65,9 @@ const OfficePackage = () => {
     },
   ];
 
-  const { data } = useQuery({queryKey:["office-package-items"],queryFn:async()=> (await officePackageItemsApi()).data.result as {packagename:string;ratePerSft?:number;marketingFeatures?:string[];marketingImage?:string;featured?:boolean}[],refetchInterval:60000});
-  const packages = data ? data.map((item,index)=>{const base=templates.find(t=>t.name.toLowerCase()===item.packagename.toLowerCase()) || templates[index % templates.length];return {...base,name:item.packagename,features:item.marketingFeatures ?? base.features,price:typeof item.ratePerSft === "number" ? item.ratePerSft.toLocaleString("en-BD") : base.price,img:item.marketingImage || base.img,isFeatured:item.featured ?? base.isFeatured};}) : templates;
+  const hidePrices = useCms().globals?.hidePrices === true;
+  const { data } = useQuery({queryKey:["office-package-items"],queryFn:async()=> (await officePackageItemsApi()).data.result as {packagename:string;priceOnRequest?:boolean;ratePerSft?:number;marketingFeatures?:string[];marketingImage?:string;featured?:boolean}[],refetchInterval:60000});
+  const packages = data ? data.map((item,index)=>{const base=templates.find(t=>t.name.toLowerCase()===item.packagename.toLowerCase()) || templates[index % templates.length];return {...base,name:packageLabel(item.packagename),features:item.marketingFeatures ?? base.features,callForBudget:item.priceOnRequest===true,price:typeof item.ratePerSft === "number" ? item.ratePerSft.toLocaleString("en-BD") : base.price,img:item.marketingImage || base.img,isFeatured:item.featured ?? base.isFeatured};}) : templates.map(item => ({...item,callForBudget:false}));
   return (
     <CmsSection section="section-1cef778566e8"><section className="w-full bg-ivory py-14 md:py-24 px-6 md:px-12 lg:px-20 font-sans">
       {/* Header */}
@@ -120,8 +124,8 @@ const OfficePackage = () => {
                     <h3 data-heading-tone="dark" className="text-3xl lg:text-4xl font-montagu font-bold text-[#111111] mb-1">
                       <CmsText section="section-1cef778566e8" fallback={pkg.name} />
                     </h3>
-                    <p className="text-lg font-semibold text-zinc-500"><CmsText section="section-1cef778566e8" entryKey="text-ac75ad23b7e3" fallback={"BDT "} />{pkg.price}{" "}
-                      <span className="text-sm font-normal"><CmsText section="section-1cef778566e8" entryKey="text-dacfb9f27a69" fallback={"/ sqft"} /></span>
+                    <p className="text-lg font-semibold text-zinc-500">{hidePrices || pkg.callForBudget ? <LocalizedText>{"Call us for budget"}</LocalizedText> : <><CmsText section="section-1cef778566e8" entryKey="text-ac75ad23b7e3" fallback={"BDT "} />{pkg.price}{" "}
+                      <span className="text-sm font-normal"><CmsText section="section-1cef778566e8" entryKey="text-dacfb9f27a69" fallback={"/ sqft"} /></span></>}
                     </p>
                   </div>
                 </div>

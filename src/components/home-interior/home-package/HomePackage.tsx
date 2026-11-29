@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { packageItemsApi } from "@/axios/axios";
+import { packageLabel } from "@/lib/price";
 import { FaCheckCircle, FaRegStar, FaCrown } from "react-icons/fa";
 import { LuGem } from "react-icons/lu";
 
@@ -57,7 +58,7 @@ const HomeOurPackage = () => {
   ];
 
   const { data } = useQuery({queryKey:["home-package-items"],queryFn:async()=> (await packageItemsApi()).data.result as {packagename:string;ratePerSft?:number;marketingFeatures?:string[];marketingImage?:string;featured?:boolean}[],refetchInterval:60000});
-  const packages = data ? data.map((item,index)=>{const base=templates.find(t=>t.name.toLowerCase()===item.packagename.toLowerCase()) || templates[index % templates.length];return {...base,name:item.packagename,features:item.marketingFeatures ?? base.features,isPopular:item.featured ?? base.isPopular};}) : templates;
+  const packages = data ? data.map((item,index)=>{const base=templates.find(t=>t.name.toLowerCase()===item.packagename.toLowerCase()) || templates[index % templates.length];return {...base,name:packageLabel(item.packagename),features:item.marketingFeatures ?? base.features,isPopular:item.featured ?? base.isPopular};}) : templates;
   return (
     <CmsSection section="section-bef92f830c4e"><div className="w-full  py-24 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center font-poppins">
 
