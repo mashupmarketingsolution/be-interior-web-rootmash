@@ -38,6 +38,9 @@ export function CmsHero({ section, screenReaderHeading }: { section: string; scr
           <div className="absolute inset-0 z-10 bg-black/30" />
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pt-16 text-center sm:px-12 md:items-start md:pl-20 md:pt-24 md:text-left lg:pl-32 xl:pl-40">
             <div className="flex max-w-2xl flex-col items-center md:items-start">
+              {section === "section-d036fe38185d" && (
+                <p lang="en" className="mb-2 text-xs font-medium text-white sm:text-sm">Established in 2020</p>
+              )}
               <h2 data-heading-tone="light" className="font-bold text-white">{t(slide.title)}</h2>
               {slide.secondTitle && <h2 data-heading-tone="light" className="mt-1 font-bold text-white">{t(slide.secondTitle)}</h2>}
               {slide.body && <p className="mt-4 max-w-md text-xs font-normal text-zinc-200 sm:text-sm md:text-base">{t(slide.body)}</p>}
